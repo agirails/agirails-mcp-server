@@ -1,0 +1,27 @@
+# Code owners for @agirails/mcp-server
+#
+# Per Apex audit 2026-05-17 FIND-003 — couples with branch protection
+# "Require review from Code Owners" once enabled.
+#
+# Tool metadata reaches every connected AI agent the moment this package
+# is installed, so release-integrity controls (CODEOWNERS, branch
+# protection, CI, npm provenance) directly underpin the agent ecosystem's
+# trust in our tool descriptions and schemas.
+
+# Default — any file not matched by a more specific rule.
+*                              @DamirAGI @roosch269
+
+# Server source — tool definitions, request handlers, fetch helpers.
+/src/                          @DamirAGI @roosch269
+
+# Tests — gating future invariants on the tool surface.
+/tests/                        @DamirAGI @roosch269
+
+# Package metadata — version bumps, npm publish surface, MCP registry id.
+/package.json                  @DamirAGI @roosch269
+/package-lock.json             @DamirAGI @roosch269
+/server.json                   @DamirAGI @roosch269
+/glama.json                    @DamirAGI @roosch269
+
+# CI / Dependabot — release-integrity surface.
+/.github/                      @DamirAGI @roosch269
