@@ -9,6 +9,19 @@ import { z } from 'zod';
 const NetworkSchema = z.enum(['mainnet', 'testnet']).default('testnet');
 const TxIdSchema = z.string().describe('Transaction ID returned by agirails_request_service or agirails_list_transactions');
 
+// Canonical agent-slug shape — lowercase alphanumeric with single hyphens.
+// Layer 2 interpolates slug values into generated code via `esc()`; the
+// regex is a second defence layer that rejects unexpected characters
+// before any interpolation happens (Apex audit 2026-05-17 FIND-018,
+// applied to Layer 1 in the same release).
+const AgentSlugSchema = z
+  .string()
+  .min(2)
+  .max(64)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    message: 'Slug must be lowercase alphanumeric with single hyphens (no slashes, dots, or special chars)',
+  });
+
 // ── Tool schemas ──────────────────────────────────────────────────────────────
 
 // Fix #14 + Config: removed `overwrite` (not in ACTPClientConfig) and kept `name` for agent label only
@@ -21,7 +34,7 @@ export const REQUEST_SERVICE_SCHEMA = z.object({
   service: z.string().describe('Service type to request (e.g. "translation", "analysis"). Becomes the first argument to Agent.request() in SDK 3.0.'),
   input: z.string().describe('Work data to send to the provider (e.g. text to translate, data to analyze).'),
   budget: z.number().describe('Max USDC willing to pay (e.g. 5, 10.50). Funds are locked in escrow only after quote acceptance.'),
-  agentSlug: z.string().optional().describe('Optional: target a specific agent slug. Resolved to a provider address via AgentRegistry.'),
+  agentSlug: AgentSlugSchema.optional().describe('Optional: target a specific agent slug. Resolved to a provider address via AgentRegistry.'),
   network: NetworkSchema,
 });
 
@@ -86,7 +99,7 @@ export const GET_BALANCE_SCHEMA = z.object({
 });
 
 export const VERIFY_AGENT_SCHEMA = z.object({
-  agentSlug: z.string().describe('Agent slug to verify on-chain (AgentRegistry.sol)'),
+  agentSlug: AgentSlugSchema.describe('Agent slug to verify on-chain (AgentRegistry.sol)'),
   network: NetworkSchema,
 });
 

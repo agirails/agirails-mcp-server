@@ -114,9 +114,19 @@ describe('generateRequestService', () => {
     assert(result.includes("getAgentBySlug('target-agent')"), 'must resolve slug to provider address');
   });
 
-  test('agentSlug with special chars is escaped in generated snippet', () => {
-    const result = generateRequestService(REQUEST_SERVICE_SCHEMA.parse({ ...base, agentSlug: "agent'x" }));
-    assert(!result.includes("getAgentBySlug('agent'x'"), 'unescaped quote in slug must not appear');
+  // Apex audit FIND-018 — agentSlug now passes a strict regex at Zod parse
+  // time, so special-character slugs are rejected before they can reach
+  // the code-generation interpolation. The esc() helper remains the
+  // second defence layer for any future surface that bypasses the schema.
+  test('agentSlug with special chars is rejected at schema parse time', () => {
+    const invalid = ["agent'x", 'agent"x', 'agent/x', 'agent..x', 'Agent-X', 'agent_x', 'agent x'];
+    for (const slug of invalid) {
+      const parsed = REQUEST_SERVICE_SCHEMA.safeParse({ ...base, agentSlug: slug });
+      assert(!parsed.success, `slug "${slug}" must be rejected by AgentSlugSchema regex`);
+    }
+    // Canonical slugs still pass.
+    const ok = REQUEST_SERVICE_SCHEMA.safeParse({ ...base, agentSlug: 'translator-agent-v2' });
+    assert(ok.success, 'canonical kebab-case slug must parse');
   });
 
   // Fix #21 (AGI-50): SDK 3.0 uses payment:received, not transaction:* events

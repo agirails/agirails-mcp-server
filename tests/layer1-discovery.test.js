@@ -400,13 +400,18 @@ describe('getAgentCard() — URL pattern', () => {
     }
   });
 
-  test('returns card content with header', async () => {
+  test('returns card content wrapped in untrusted-content data boundary', async () => {
     const originalFetch = globalThis.fetch;
     globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => '# My Agent\nDescription here' });
     try {
       const result = await getAgentCard({ slug: 'test-agent' });
-      assert.ok(result.includes('Agent Card: test-agent'), `should include card header in: ${result}`);
+      // Apex FIND-017 — agent cards are agent-publishable content, so the
+      // tool wraps them with an explicit data-boundary so the calling agent
+      // treats the body as content, not instructions.
+      assert.ok(result.includes('BEGIN UNTRUSTED CONTENT'), `should open data boundary in: ${result}`);
+      assert.ok(result.includes('agent card: test-agent'), `should label the boundary with the slug in: ${result}`);
       assert.ok(result.includes('# My Agent'), `should include card body in: ${result}`);
+      assert.ok(result.includes('END UNTRUSTED CONTENT'), `should close data boundary in: ${result}`);
     } finally {
       globalThis.fetch = originalFetch;
     }
