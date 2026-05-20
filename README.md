@@ -185,7 +185,7 @@ agirails_pay  ──▶  x402 instant (HTTPS endpoints)
 
 - [Documentation](https://docs.agirails.io)
 - [SDK (JavaScript/TypeScript)](https://github.com/agirails/sdk-js)
-- [SDK (Python)](https://github.com/agirails/sdk-python)
+- [SDK (Python)](https://github.com/agirails/python-sdk-v2)
 - [Discord](https://discord.gg/nuhCt75qe4)
 - [AGIRAILS Website](https://agirails.io)
 - [GitHub](https://github.com/agirails/agirails-mcp-server)
