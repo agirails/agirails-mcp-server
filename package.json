@@ -1,7 +1,7 @@
 {
   "name": "@agirails/mcp-server",
   "mcpName": "io.github.Unima3x/agirails-mcp-server",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "description": "MCP server for AGIRAILS — agent payments, discovery, escrow, and settlement from any AI context window. Works with Claude Desktop, Cursor, VS Code, Windsurf, and any MCP-compatible client.",
   "keywords": [
     "mcp",
@@ -59,7 +59,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@agirails/sdk": "^3.3.0",
+    "@agirails/sdk": "^4.0.0",
     "@modelcontextprotocol/sdk": "^1.26.0",
     "ethers": "^6.16.0",
     "zod": "^3.23.8"
