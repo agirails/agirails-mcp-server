@@ -116,7 +116,7 @@ const TOOLS = [
   {
     name: 'agirails_request_service',
     description:
-      'Returns a TypeScript snippet to request a service from a registered AGIRAILS agent. The generated code initiates an ACTP transaction (INITIATED state). Funds NOT locked yet — use agirails_accept_quote after receiving a price.',
+      'Returns a TypeScript snippet to request a service from a registered AGIRAILS agent. The generated code initiates an ACTP transaction (INITIATED state). Funds NOT locked yet; use agirails_accept_quote after receiving a price.',
     inputSchema: zodToJsonSchema(REQUEST_SERVICE_SCHEMA),
     annotations: { readOnlyHint: false, destructiveHint: false },
   },
@@ -158,7 +158,7 @@ const TOOLS = [
   {
     name: 'agirails_deliver',
     description:
-      'Returns a TypeScript snippet for a provider to mark a transaction as delivered (IN_PROGRESS → DELIVERED). Include the deliverable — result, CID, URL, or summary. Running the code triggers the requester dispute window.',
+      'Returns a TypeScript snippet for a provider to mark a transaction as delivered (IN_PROGRESS → DELIVERED). Include the deliverable: result, CID, URL, or summary. Running the code triggers the requester dispute window.',
     inputSchema: zodToJsonSchema(DELIVER_SCHEMA),
     annotations: { readOnlyHint: false, destructiveHint: false },
   },

@@ -74,7 +74,7 @@ export const LIST_TRANSACTIONS_SCHEMA = z.object({
 
 export const DELIVER_SCHEMA = z.object({
   txId: TxIdSchema,
-  deliverable: z.string().describe('What was delivered — include the result, CID, URL, or a summary.'),
+  deliverable: z.string().describe('What was delivered: include the result, CID, URL, or a summary.'),
   network: NetworkSchema,
 });
 
@@ -85,7 +85,7 @@ export const SETTLE_SCHEMA = z.object({
 
 export const DISPUTE_SCHEMA = z.object({
   txId: TxIdSchema,
-  reason: z.string().describe('Why you are disputing this transaction. Be specific — this goes on-chain.'),
+  reason: z.string().describe('Why you are disputing this transaction. Be specific; this goes on-chain.'),
   network: NetworkSchema,
 });
 
