@@ -1,0 +1,774 @@
+{
+  "version": 3,
+  "commit": "187aedb5cdec0b284d09205187d7491ed4dc65d7",
+  "entries": [
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "0c9f3947aa2f7ca149be143602052ced8344c2d6bb1112a0b2661b4b1e57fc7d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "2274f2db86aca258dd16a8c8fce2391106c49c7857aa2c732c088bcce4e77743",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "2dc1b0bf205c62f2d47660db541db0886207a945abe4db5f4278cc47a456f728",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "3514c8807f1e51fb8536c5bae0166ba7ce2cbcef04fabe4e5f92c6ab850e1e3a",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "71f9fce37f84820f2c7da3023ec36008b27911a3ed82d3da9c10ff45ae5b1f46",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "74276966e7054291b2764ca87898aabb02fbe4c85da9731aa58d7073f5c789d2",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "a129a5f85a5b23c6bb4c6c7a0b666b24f283bc412f3f63753b8bc5399784213a",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "a1b6c26be2fbd1113aee9302c4b25112f4db06ae82e7f33d160084987b734be9",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "a866d4762d9282c777b68a10264a60ec1f7f8e1ff4a4d3322b7397bc5c4b4e04",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "d04687e895781f7d2457fb4d304fb4266bdc2d0b08d9987b0156c7ebbaaeb8aa",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "e8e63b55b235642d120852bb607bfe22a9c1dfaf1a33ebc858fa56f97d2e49e8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "f3bc88244d7264b5a643f8302600de0f4b33ab76c6e20b940bd91bad7cc7c224",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/index.ts",
+      "fp": "ff99bf40c10358d2bfa61128392aa65cd624421607f504db3a0888b6c3c7980a",
+      "count": 1
+    },
+    {
+      "rule": "K13",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "f6ec9b979e503800f2378b6410c1e780cc6df426dfee6b598f3f6467405ff918",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "071fb7529ff41dd8166d1fc88970d49f301773edace5b93039b48febfa288fd4",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "099258ba310f342cfe60bb7fcb95bf2598396540a5a3b989127f195bf0365dc5",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "0a9299e4848f8c3844deccce26746e44eff833cf286585bb6e572c0ff9bc28bd",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "0f5aa7796896e295ae465945b3910fd3df737c572f1028d4f0a10040d09d316b",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "19b9db2cdf9c6f77017e9031a491c37a948314cc3ecf20acb20218a71a95b291",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "1c44a43e51d710be1d5fa2a826382d5284e16f2ddb57b99ece2da79445828968",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "1cd3e788fa8a894984d775039244eb5273c9c26ae6da49ce3c48d5e4ab5f56d4",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "20e0601827e81adcfb8fd67d2f474747f9caa5431ae9bbd02fe365f01a2ef9f8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "265575c1faa5d56d509200fa8e4bcbef8bed1fdd96ad8dba28d3863a7244fa6e",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "29f9fd9d75c24de25ca4cb343aa8c0b89df8dffb5c1eb56732d98a724fe5ba41",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "2f4c69c3b8dff8323d5ff97f58a07185dcccfdc7e01fc96cbb01646a6a61fa62",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "45c04ed2a8ad3cae05e77ade7ec9e5fd536b2a57a853ba94ce2faef81aa5177d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "4741f35e4ac4f63c4ecc6ea8804010bb60c3589c054bf2ea86fc952dd060b459",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "532055fb69fa59c254f8a979bf7b167843329d34d9803dec81fc1e97f758d4a4",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "54d5c018e68436df8f31e7485805ecb359be6a275a959ea735d96dadf8d385d4",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "5ff839522b8627434a796ae888718cd7a04b14bf259d0c9f9b46938c856c1929",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "6770ff2c236b266c25ac294fa33837468b6491ab3afc912b5de83d0c4623694d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "6c73ba1f4676fb0ab3d631d4d88984aefad7d6aad596ef727552dacd80032bad",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "7e76818768ba56257ac52a0497469c93ccc7d4ecfc5aeec49b6a4d940a63cf19",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "866c5c1db2420e12ea1da7729d3632ede8ec2984d3d031eb3761f9bfbc340cf1",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "8b8a5b1b7c177fb8379f818b2786af7ab02c690de0fb572f815b5155ea922d9b",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "9b7da5641403e13721dbcf4d16cdcca01a36468ba9ad1ef82d2582f4c3972127",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "9ef958833620c1c0c4ad75d4564a092b155ebff26813a5cf6663533f40a0e950",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "9fabd674244ec540e1628db7af743ad2adcda85a0b1754564eba134339670891",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "b0abfc654f44aaa4f0a8774203ef565abdf73378d3d873dbadff62efb695b22c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "bc1ec81474b20e2ecec165956ad5254ef4682d634a8abb6f2dcd765b6779b5a0",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "c48d403ebf04d0c61a0d44b4598b540aa579387f40e4ea80c5954a2688da9ae3",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "d003bbcfacfe843f7826a375ce5d10804c67e570801569c138701ff42394993c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "ef3445b154c1e4b8baf84db9a54d78fe9171db8038756801ee38258560814912",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "fe05bd20a44f385dbf528276948a0d590a2f617ce05a4ee7f0ac33fe5f356067",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "fe6ee0eb2265f3eef4cc3c273898cbb626175cc4da0811df609cc6a71c3546bb",
+      "count": 1
+    },
+    {
+      "rule": "K5",
+      "path": "src/tools/layer1-discovery.ts",
+      "fp": "8a528046fa1f335c47c2fd155bc280e737d2cac63f778a483418ea4fe39e9bc8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "004b0dc39ce6622d446ebacd979068b5b3e9a6db5c3a029be91162241aabde98",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "03226eddf74a6348b6b76f9905b07e802d6bbc3e97a7375ffb17ed2549421434",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "11219c08bd3d66b9c35ce066228a3c2b2e59d730e03062cf2b3c7f389fd24bac",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "3c88927447e2c2fcfef3bc99112609319c6175c3047864d5dd5ffea7e1cee1d8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "4b300badeecdd27b71e614e483ca09f4cc2a97f87670d5a63d78eeb9f56c9570",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "70ec58fcbe92e6d97f12c8a9e2af4a40e06bcf884a4e15976d392a6d80704872",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "71ad44d8451c172f9a3fbe7d1e7c1236bf4e7b7f24a4a3445361cd9d7680d1a3",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "7536865a0e7038c2fa37be219267332c3d3cfb57147da0179aa243d1dd14e31f",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "8e3a435462aa59f4f37e74f059f3439286293e5dd7be5a0a9e0948876e1ee608",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "8e82cb948aae79f80f59d63f7539e668e561a119860a520085e0b41671343d99",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "92bdbc90ff81cb85fe8a64bdca4b100de33ce60a51ef812f53b68dc8a71f9c8e",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "ab2f2affa9958113ce0a5e6a0c9f530f2910e63d9dbcbf6eff5b75a13672376d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "acee5b67060befc8369fd288887523f4dd89fda034d4f80394052b5ff8c193a0",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "b6974e627546ff3ef2b08bd1416e2b7f4d03b16c014323b15a7b7528ffa1150d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "c3a9a987821fe045ed255c638f080b4e2dae595797be18235ea4442afafbcb1c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "c66b006db6574490d815b29d67640e57ab7c56d946a796c63bd0ac1e8d453e1b",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "c95295d37ba9b6696db337e7c6f34f09997b4616b812f7e5deccc2bdf5e6a098",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "e2c05e22241d494de8b9eff5223a176fa37da991266d71e7ded91323a5fc1d2c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "e59c7527e8afd43474200f3cf6f80d097f5bbb5aa3d389271d9b25a7e858ff48",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "e660e9c2964b91e8abbcbcab371b154fa9a7ec96ecc1a2abdce3cbbb61ff9f8b",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "src/tools/layer2-runtime.ts",
+      "fp": "feca37b2c6d7d687dc0763e7ac6696573e135c368d146b743fc5c2bdcb371588",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "17355685256d4cb40e11e31d25b87d36ffcbf6a980a9560f47966954e49d0905",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "1d3044417da0625fc8206cf44c802138bfdd1418e83858885f39c69bb903c758",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "3f0c43632c4827bd1f53e03db02b158b10d467b1d07059119751ab5f21faecdf",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "42e526ba833317bd8250e2b225dd30f63cba6eac8dbb73699241b8f5f3e419d7",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "4bc2470fb15661be7191af6fe3324098622ca6368fafef8cc25333f9f86cdaa8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "684507f664b450f58cb13800a859d213f3d324eee0f01cadba40759efe7f5381",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "8230895301c4df2f050ee6fd4355c0d2ab616b62c2d0396a4a689a0c63d140a1",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "a102d85eb6d6cff553a81fe0d0516b86dc04c6086f0acbf13278059b50ab9d8d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "b3d414ccb7f32f4a04e1c021d7c21928920c1f5507ffe0a338ca621007287629",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "cc6c76def64b76a13d0d6328380dc2b2a2943983600226b6e3b0a4bd29b6fed1",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery-signer.test.js",
+      "fp": "dc073e22ccb0e23b26634b5483956712683986f131779f3138ddd4801886bc1e",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "076829f803457a3d00034e57e118a681a8c68c826aa4efb3cc4cbdcd839236b3",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "15fb743b1abf93cadbe85006b19332cb47e5914f08c72d5be8b343aee25096a9",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "248d65fe7bf4dc735c27f6ac684016508ab2180a7a2f422ec441f0e7582509d3",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "2f9218e82fe82f9302bdc3655ff9ccffd066fc798150e5814a235977beb51f7a",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "312b795507622b91485eedf91b785ffb436866f363ebed2cba68fc757b52e4bd",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "33b38f0f2778539e32f6f615023dc2282b1307d4d7217082630fd8ec527bcc6f",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "8a5fa475f58d542c0c1e1eb81ec2fdb0f7e3ce5c210238618a6e94ca3c337b0b",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "8b0a3035cec63b475f18ead12897ee41db02caee0448eb5d3b47a039fc2d8f76",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "a55986a1268ec24ae362a8fec686aab7fd4f6daf332f24a9afc03d48f796d3fa",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "acaf1a7c7e5c126fbc86fe705a359e28c822ca283354c2b1d061251b38596f1c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "b19e47184e3d857757d43cec81d8490ce3bfd0a179949820bdd9c441a28dbe65",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "b7b0e6eebe1869374f22b3482f8696d886e3e0946ecd5ce65c24c931b1e546de",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "bba46977e3fd0fc512a8d1ea16c5f22065243747d27414401160cc00948ebd29",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "bf6690d9e2d488c6e85bc1d09e1f634878ba6361fad0c09b04193ed488633b34",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "c04f579f16fb72523f572d6d8822b4b5d479b8cc2672ce2e2a269d02a27fe33c",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "d2c23b0683b8b459d204f7dd1b0d479c68e85a7dc4dd03d8731b02fb9917edb2",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "e0444db851eef40a72ef0bcf92e137f85b459033e311067c4c2dbe7f392469ba",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "e5a30235178461ddd9e55109222dd6f47f3b10463d76e083c90061d2a195066e",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-discovery.test.js",
+      "fp": "fd542400f4fb7bcc67a8173ce500c52358c18f7fceeebf6310d1b40917d652a1",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-findagents.test.js",
+      "fp": "98aac05285401b42ddf67d9390ac49c12cbfe8b2522f9d0e07074a2208fb7da8",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-findagents.test.js",
+      "fp": "9e90d5507b891418491f4be036d4c8f49d3ea0ad183f6a86f6e9c3f44b7e4901",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-findagents.test.js",
+      "fp": "b3750355d663584e1ac801a35e786cde2a380a145724962a9440372cb9105aba",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-findagents.test.js",
+      "fp": "c32264113d4b45f999dc8661bf689b9c36c3039188eb1f52352d2ee60d06d7a9",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer1-findagents.test.js",
+      "fp": "de4003ccd1fdd142121c067def938e6924c26b7a3e896d8d0a25621173355818",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "007b689748b474b1dfe513a119eda3a8e3ce78f5b2f2cea9f8399ac7990f7794",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "043709eda61263bfff2842ac0f036a9b5af7af9185dc5c62955bb31f6cc7954e",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "0fa42e5881adb1c2c3ae1f4d25aef78951baf1d1b87adc9239c62b7bf11edfd1",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "12e9c536dee4cad6c4602f33e799ed32483daa5d9dc0e647f2a951be1ad42103",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "138f4113a40d6ffb738c3cbd2d4e866a6130177ac6a776e2c3fb6efdb6d386de",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "255d57b450c6a48e857f4cd0c6628192196627e8dafd47239729151d2bce757f",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "2c347bc7b7c136c940695da8ff4d8015c2c1bc688fd54c2c72f226d0b058d082",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "3250a90c1cdb5616238413c7fc1619729c67d5e5012da0bd8fdd69b4ca6991d3",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "3783abff9c86331a3193abb77dabde86c5761bfa43beca7b6357f300c8608823",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "43141111ba2775eb66a1dd27c38fb89c39605e0ee9e1d76f46a909ab346acc83",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "4fc60efc80cef84ff4166ca240ab8ce1f31d9d1fb87b17f5e09aecb041167c1f",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "50eda948ba3d1052975b37bec24285722ef3e9c50374f7932630b7841cbf1c21",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "64b4bd44283627a520be491fe6b0e244b504fa5f98ca81aca0ea5ad7db62badc",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "70c756ada166f4585668724585b1e983d6b050de4eacb5f600245c867fed4aac",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "73f5a8fe2dc333ffda56e13716e950776b198a5860f2babd8ba6d8d4e8fc2c25",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "82dd5afcd6e244b1c1bc19d6424988a79f243f4854623a86612aeda35fc748cc",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "9d6079dfa7266f24c3e4b08dd3cfbfb44dd3ffec2b481cbc6a09e5b5379f5df6",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "9dbe83a1493d5f78106c0dd072f9ca52e1338c6f2b47412d86cdbd0489acdef4",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "9fd13129ffc7982d61151d0ff963e3ae2f0b473a341e3c077ccfcf73a6e32c92",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "ab0a00eb821a2a29311a0e768ebd35d11b36fb08498e29bddcbe0e574c566449",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "b79e3f705be95fef507a050f7149ebf9f150d139efcca6bcae843520201de2d0",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "c7853cd0cc5ef5b3b82c91e4f18da1072f09164c88e22f63adf443dd4766815f",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "c9aae4afb9ec5ad9f1890c3a71a3f3856dce53453de3ef53f798187b614fba8d",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "d0127cb47ebd4114e67a88637a242339a676157833670afad26f28d7b15ff9b6",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "f95e1386191db7b5c619f583eca73c6de47bba93dc29e25d7cbefc85e0a35f93",
+      "count": 1
+    },
+    {
+      "rule": "K2",
+      "path": "tests/layer2-runtime.test.js",
+      "fp": "f9d990d4c67360c47874aa7ab4520e3b6c1da7e3ae902637ed2bd31082cea66f",
+      "count": 1
+    }
+  ]
+}

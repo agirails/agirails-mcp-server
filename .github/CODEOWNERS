@@ -1,6 +1,6 @@
 # Code owners for @agirails/mcp-server
 #
-# Per Apex audit 2026-05-17 FIND-003 — couples with branch protection
+# From a security review — couples with branch protection
 # "Require review from Code Owners" once enabled.
 #
 # Tool metadata reaches every connected AI agent the moment this package
