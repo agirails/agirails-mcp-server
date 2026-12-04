@@ -405,7 +405,7 @@ describe('getAgentCard() — URL pattern', () => {
     globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => '# My Agent\nDescription here' });
     try {
       const result = await getAgentCard({ slug: 'test-agent' });
-      // Agent cards are agent-publishable content, so the
+      // Apex FIND-017 — agent cards are agent-publishable content, so the
       // tool wraps them with an explicit data-boundary so the calling agent
       // treats the body as content, not instructions.
       assert.ok(result.includes('BEGIN UNTRUSTED CONTENT'), `should open data boundary in: ${result}`);

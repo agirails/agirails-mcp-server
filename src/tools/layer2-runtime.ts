@@ -12,7 +12,7 @@ const TxIdSchema = z.string().describe('Transaction ID returned by agirails_requ
 // Canonical agent-slug shape — lowercase alphanumeric with single hyphens.
 // Layer 2 interpolates slug values into generated code via `esc()`; the
 // regex is a second defence layer that rejects unexpected characters
-// before any interpolation happens (hardening from a security review,
+// before any interpolation happens (Apex audit 2026-05-17 FIND-018,
 // applied to Layer 1 in the same release).
 const AgentSlugSchema = z
   .string()
