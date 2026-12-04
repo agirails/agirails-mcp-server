@@ -24,6 +24,9 @@ describe('tools/list over stdio', () => {
   before(async () => {
     child = spawn(process.execPath, [serverPath], { stdio: ['pipe', 'pipe', 'inherit'] });
     const replies = new Map();
+    const exited = new Promise((_, reject) => {
+      child.once('exit', (code) => reject(new Error(`server exited with code ${code}`)));
+    });
     let buffer = '';
     child.stdout.on('data', (chunk) => {
       buffer += chunk;
@@ -39,11 +42,13 @@ describe('tools/list over stdio', () => {
       }
     });
     const request = (id, method, params) =>
-      new Promise((resolve, reject) => {
-        replies.set(id, resolve);
-        child.once('exit', (code) => reject(new Error(`server exited with code ${code}`)));
-        child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
-      });
+      Promise.race([
+        exited,
+        new Promise((resolve) => {
+          replies.set(id, resolve);
+          child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
+        }),
+      ]);
     await request(1, 'initialize', {
       protocolVersion: '2025-06-18',
       capabilities: {},
@@ -51,10 +56,10 @@ describe('tools/list over stdio', () => {
     });
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
     tools = (await request(2, 'tools/list', {})).result.tools;
-  });
+  }, { timeout: 10_000 });
 
   after(() => {
-    child.kill();
+    child?.kill();
   });
 
   test('lists the recorded tools', () => {
