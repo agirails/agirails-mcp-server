@@ -1,0 +1,450 @@
+{
+  "agirails_search_docs": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "What to search for. Use natural language: \"how to pay an agent\", \"escrow lifecycle\", \"dispute resolution\", \"x402 payments\", \"ERC-8004 reputation\", etc."
+      },
+      "limit": {
+        "type": "number",
+        "default": 5
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "all",
+          "docs",
+          "code",
+          "aips"
+        ],
+        "default": "all"
+      }
+    },
+    "required": [
+      "query"
+    ]
+  },
+  "agirails_get_quickstart": {
+    "type": "object",
+    "properties": {
+      "intent": {
+        "type": "string",
+        "enum": [
+          "earn",
+          "pay",
+          "both"
+        ],
+        "default": "both"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "typescript",
+          "python"
+        ],
+        "default": "typescript"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    }
+  },
+  "agirails_find_agents": {
+    "type": "object",
+    "properties": {
+      "capability": {
+        "type": "string"
+      },
+      "keyword": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "number",
+        "default": 10
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "base-mainnet",
+          "base-sepolia"
+        ],
+        "default": "base-mainnet"
+      }
+    }
+  },
+  "agirails_get_agent_card": {
+    "type": "object",
+    "properties": {
+      "slug": {
+        "type": "string",
+        "description": "Agent slug (e.g. \"translator-agent\", \"data-analyst\"). Find via agirails_find_agents."
+      }
+    },
+    "required": [
+      "slug"
+    ]
+  },
+  "agirails_explain_concept": {
+    "type": "object",
+    "properties": {
+      "concept": {
+        "type": "string",
+        "description": "Concept to explain: \"8-state machine\", \"escrow\", \"QUOTED negotiation\", \"x402\", \"disputes\", \"ERC-8004\", \"AIP-13\", \"agent cards\", \"AGIRAILS.md\", \"gasless ERC-4337\", \"covenant\""
+      }
+    },
+    "required": [
+      "concept"
+    ]
+  },
+  "agirails_init": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Human-readable name for this agent"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "name"
+    ]
+  },
+  "agirails_request_service": {
+    "type": "object",
+    "properties": {
+      "service": {
+        "type": "string",
+        "description": "Service type to request (e.g. \"translation\", \"analysis\"). Becomes the first argument to Agent.request() in SDK 3.0."
+      },
+      "input": {
+        "type": "string",
+        "description": "Work data to send to the provider (e.g. text to translate, data to analyze)."
+      },
+      "budget": {
+        "type": "number",
+        "description": "Max USDC willing to pay (e.g. 5, 10.50). Funds are locked in escrow only after quote acceptance."
+      },
+      "agentSlug": {
+        "type": "string"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "service",
+      "input",
+      "budget"
+    ]
+  },
+  "agirails_pay": {
+    "type": "object",
+    "properties": {
+      "target": {
+        "type": "string",
+        "description": "Agent address (0x...), HTTPS endpoint, or agent slug. Smart pay selects ACTP vs x402 automatically."
+      },
+      "amount": {
+        "type": "string",
+        "description": "USDC amount to send (e.g. \"1\", \"0.50\")"
+      },
+      "service": {
+        "type": "string"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "target",
+      "amount"
+    ]
+  },
+  "agirails_submit_quote": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "price": {
+        "type": "string",
+        "description": "Quoted price in USDC (e.g. \"3.00\")"
+      },
+      "deliverables": {
+        "type": "string",
+        "description": "What will be delivered (description of the output)"
+      },
+      "estimatedDelivery": {
+        "type": "string"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId",
+      "price",
+      "deliverables"
+    ]
+  },
+  "agirails_accept_quote": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "quotedPrice": {
+        "type": "string",
+        "description": "The quoted price in USDC to accept (e.g. \"3.00\")"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId",
+      "quotedPrice"
+    ]
+  },
+  "agirails_get_transaction": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId"
+    ]
+  },
+  "agirails_list_transactions": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "type": "string",
+        "enum": [
+          "all",
+          "INITIATED",
+          "QUOTED",
+          "COMMITTED",
+          "IN_PROGRESS",
+          "DELIVERED",
+          "SETTLED",
+          "DISPUTED",
+          "CANCELLED"
+        ],
+        "default": "all"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "all",
+          "requester",
+          "provider"
+        ],
+        "default": "all"
+      },
+      "limit": {
+        "type": "number",
+        "default": 20
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    }
+  },
+  "agirails_deliver": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "deliverable": {
+        "type": "string",
+        "description": "What was delivered: include the result, CID, URL, or a summary."
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId",
+      "deliverable"
+    ]
+  },
+  "agirails_settle": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId"
+    ]
+  },
+  "agirails_dispute": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Why you are disputing this transaction. Be specific; this goes on-chain."
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId",
+      "reason"
+    ]
+  },
+  "agirails_cancel": {
+    "type": "object",
+    "properties": {
+      "txId": {
+        "type": "string",
+        "description": "Transaction ID returned by agirails_request_service or agirails_list_transactions"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "txId"
+    ]
+  },
+  "agirails_get_balance": {
+    "type": "object",
+    "properties": {
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    }
+  },
+  "agirails_verify_agent": {
+    "type": "object",
+    "properties": {
+      "agentSlug": {
+        "type": "string",
+        "description": "Agent slug to verify on-chain (AgentRegistry.sol)"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    },
+    "required": [
+      "agentSlug"
+    ]
+  },
+  "agirails_publish_config": {
+    "type": "object",
+    "properties": {
+      "configPath": {
+        "type": "string",
+        "default": "AGIRAILS.md"
+      },
+      "network": {
+        "type": "string",
+        "enum": [
+          "mainnet",
+          "testnet"
+        ],
+        "default": "testnet"
+      }
+    }
+  },
+  "agirails_get_protocol_spec": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  }
+}

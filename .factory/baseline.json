@@ -1,13 +1,7 @@
 {
   "version": 3,
-  "commit": "187aedb5cdec0b284d09205187d7491ed4dc65d7",
+  "commit": "e33cc9dd968d8aaf038c9c577f3bc30cf017a84c",
   "entries": [
-    {
-      "rule": "K2",
-      "path": "src/index.ts",
-      "fp": "0c9f3947aa2f7ca149be143602052ced8344c2d6bb1112a0b2661b4b1e57fc7d",
-      "count": 1
-    },
     {
       "rule": "K2",
       "path": "src/index.ts",
@@ -60,12 +54,6 @@
       "rule": "K2",
       "path": "src/index.ts",
       "fp": "d04687e895781f7d2457fb4d304fb4266bdc2d0b08d9987b0156c7ebbaaeb8aa",
-      "count": 1
-    },
-    {
-      "rule": "K2",
-      "path": "src/index.ts",
-      "fp": "e8e63b55b235642d120852bb607bfe22a9c1dfaf1a33ebc858fa56f97d2e49e8",
       "count": 1
     },
     {
