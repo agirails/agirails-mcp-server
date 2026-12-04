@@ -9,7 +9,7 @@ import { AgentRegistry, getNetwork } from '@agirails/sdk';
 // Canonical agent-slug shape — lowercase alphanumeric with single hyphens.
 // Rejects path/query/fragment confusion characters (?, #, /, .., %) that
 // could redirect external fetches to unintended URLs on the same origin
-// (Apex audit 2026-05-17 FIND-018).
+// (hardening from a security review).
 const AgentSlugSchema = z
   .string()
   .min(2)
@@ -55,7 +55,7 @@ const SEARCH_BASE_URL = 'https://www.agirails.app/api/v1/search';
 const AGENT_CARD_BASE_URL = 'https://www.agirails.app/a';
 const PROTOCOL_SPEC_URL = 'https://www.agirails.app/protocol/AGIRAILS.md';
 
-// ─── Output safety helpers (Apex audit 2026-05-17 FIND-017, FIND-021) ───
+// ─── Output safety helpers (hardening from a security review) ───
 //
 // MCP tools fetch from agirails.app surfaces that include agent-publishable
 // content (search index, agent cards, discover backend). Without explicit
@@ -204,7 +204,7 @@ async function fetchBounded(
   }
 }
 
-// Per-tool size caps (Apex audit FIND-021 recommendations).
+// Per-tool size caps.
 const FETCH_CAP_AGENT_CARD = 64_000;
 const FETCH_CAP_SEARCH_RESULTS = 256_000;
 const FETCH_CAP_DISCOVER = 256_000;
@@ -663,13 +663,13 @@ export async function findAgents(
 
 // ── agirails_get_agent_card ───────────────────────────────────────────────────
 //
-// PRIMARY attack vector for FIND-017 — anyone can publish an agent card to
+// PRIMARY vector for injected content — anyone can publish an agent card to
 // agirails.app/agents, and the resulting AGIRAILS.md is fetched verbatim
 // here. Without the data-boundary wrapper, prompt-injection payloads in
 // the markdown (visible or hidden via Unicode smuggling) land directly in
 // the calling agent's context as instruction-shaped tokens.
 export async function getAgentCard(params: z.infer<typeof GET_AGENT_CARD_SCHEMA>): Promise<string> {
-  // params.slug already passed the strict AgentSlugSchema regex (FIND-018)
+  // params.slug already passed the strict AgentSlugSchema regex
   // so we can safely interpolate without URL-confusion concerns.
   const cardUrl = `${AGENT_CARD_BASE_URL}/${params.slug}/${params.slug}.md`;
 
