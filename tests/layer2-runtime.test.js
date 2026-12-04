@@ -114,7 +114,7 @@ describe('generateRequestService', () => {
     assert(result.includes("getAgentBySlug('target-agent')"), 'must resolve slug to provider address');
   });
 
-  // Apex audit FIND-018 — agentSlug now passes a strict regex at Zod parse
+  // agentSlug now passes a strict regex at Zod parse
   // time, so special-character slugs are rejected before they can reach
   // the code-generation interpolation. The esc() helper remains the
   // second defence layer for any future surface that bypasses the schema.
