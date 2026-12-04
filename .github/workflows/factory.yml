@@ -38,6 +38,12 @@ jobs:
         with:
           node-version: 22
 
+      # Node 22 ships npm 10, which rejects lockfiles written by npm 11 (the version the
+      # dependency-update service and the publish workflow use). The version is exact so a
+      # new npm release cannot change the check on its own.
+      - name: Pin npm 11
+        run: npm install -g --ignore-scripts npm@11.21.2
+
       - name: Checker from the base commit
         id: base
         env:
