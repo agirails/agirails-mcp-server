@@ -13,6 +13,7 @@
  *   Layer 3 — Protocol: fetch full AGIRAILS.md spec (1 tool)
  */
 
+import { z } from 'zod';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import {
@@ -217,67 +218,50 @@ const TOOLS = [
 
 // ─── Zod → JSON Schema converter (minimal, covers our schemas) ────────────────
 
-function zodToJsonSchema(schema: ReturnType<typeof import('zod').z.object>): Record<string, unknown> {
-  // Use a simple structural approach based on Zod's _def
-  return buildSchema(schema._def);
-}
-
-function buildSchema(def: any): Record<string, unknown> {
-  const typeName = def.typeName;
-
-  if (typeName === 'ZodObject') {
+function zodToJsonSchema(schema: z.core.$ZodType): Record<string, unknown> {
+  if (schema instanceof z.ZodObject) {
     const properties: Record<string, unknown> = {};
     const required: string[] = [];
-
-    for (const [key, valueDef] of Object.entries(def.shape() as Record<string, any>)) {
-      const fieldDef = (valueDef as any)._def;
-      properties[key] = buildSchema(fieldDef);
-      // Check if field is required (not optional, not has default)
-      if (fieldDef.typeName !== 'ZodOptional' && fieldDef.typeName !== 'ZodDefault') {
+    for (const [key, field] of Object.entries(schema.shape)) {
+      properties[key] = zodToJsonSchema(field);
+      if (!(field instanceof z.ZodOptional) && !(field instanceof z.ZodDefault)) {
         required.push(key);
       }
     }
-
     const result: Record<string, unknown> = { type: 'object', properties };
     if (required.length > 0) result.required = required;
     return result;
   }
 
-  if (typeName === 'ZodString') {
-    const schema: Record<string, unknown> = { type: 'string' };
-    if (def.description) schema.description = def.description;
-    return schema;
+  if (schema instanceof z.ZodString) return describedType('string', schema);
+  if (schema instanceof z.ZodNumber) return describedType('number', schema);
+  if (schema instanceof z.ZodBoolean) return describedType('boolean', schema);
+
+  if (schema instanceof z.ZodEnum) {
+    return { type: 'string', enum: schema.options };
   }
 
-  if (typeName === 'ZodNumber') {
-    const schema: Record<string, unknown> = { type: 'number' };
-    if (def.description) schema.description = def.description;
-    return schema;
-  }
-
-  if (typeName === 'ZodBoolean') {
-    const schema: Record<string, unknown> = { type: 'boolean' };
-    if (def.description) schema.description = def.description;
-    return schema;
-  }
-
-  if (typeName === 'ZodEnum') {
-    return { type: 'string', enum: def.values };
-  }
-
-  if (typeName === 'ZodDefault') {
-    const inner = buildSchema(def.innerType._def);
-    if (def.defaultValue !== undefined) {
-      (inner as any).default = def.defaultValue();
-    }
+  if (schema instanceof z.ZodDefault) {
+    const inner = zodToJsonSchema(schema.unwrap());
+    const value: unknown = schema.def.defaultValue;
+    if (value !== undefined) inner.default = value;
     return inner;
   }
 
-  if (typeName === 'ZodOptional') {
-    return buildSchema(def.innerType._def);
+  if (schema instanceof z.ZodOptional) {
+    return zodToJsonSchema(schema.unwrap());
   }
 
-  return {};
+  throw new Error('zodToJsonSchema: unsupported schema type');
+}
+
+function describedType(
+  type: string,
+  schema: z.ZodString | z.ZodNumber | z.ZodBoolean
+): Record<string, unknown> {
+  const result: Record<string, unknown> = { type };
+  if (schema.description) result.description = schema.description;
+  return result;
 }
 
 // ─── Server setup ──────────────────────────────────────────────────────────────
