@@ -13,6 +13,7 @@
  *   Layer 3 — Protocol: fetch full AGIRAILS.md spec (1 tool)
  */
 
+import { createRequire } from 'node:module';
 import { z } from 'zod';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -173,7 +174,7 @@ const TOOLS = [
   {
     name: 'agirails_dispute',
     description:
-      'Returns a TypeScript snippet to raise an AIP-14 dispute (DELIVERED → DISPUTED). The generated code posts a 5% bond; oracle-resolved within 24-72 hours. Use when delivery does not match the covenant/deliverables.',
+      'Returns a TypeScript snippet to raise an AIP-14 dispute (DELIVERED → DISPUTED). The generated code posts a 5% bond ($1 minimum). On Base mainnet, disputes are resolved by the AGIRAILS-operated Safe multisig. Use when delivery does not match the covenant/deliverables.',
     inputSchema: zodToJsonSchema(DISPUTE_SCHEMA),
     annotations: { readOnlyHint: false, destructiveHint: true },
   },
@@ -266,10 +267,12 @@ function describedType(
 
 // ─── Server setup ──────────────────────────────────────────────────────────────
 
+const { version: packageVersion } = createRequire(import.meta.url)('../package.json') as { version: string };
+
 const server = new Server(
   {
     name: '@agirails/mcp-server',
-    version: '0.1.0',
+    version: packageVersion,
   },
   {
     capabilities: { tools: {} },

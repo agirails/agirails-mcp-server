@@ -85,7 +85,7 @@ export const SETTLE_SCHEMA = z.object({
 
 export const DISPUTE_SCHEMA = z.object({
   txId: TxIdSchema,
-  reason: z.string().describe('Why you are disputing this transaction. Be specific; this goes on-chain.'),
+  reason: z.string().describe('Why you are disputing this transaction. Be specific. Included in the generated code as a comment; send it to the other party separately.'),
   network: NetworkSchema,
 });
 
@@ -362,7 +362,7 @@ await client.deliver('${esc(params.txId)}');
 console.log('Marked as DELIVERED. Requester has a dispute window to review.');
 \`\`\`
 
-> After delivery, the requester can settle (releases escrow) or dispute (bonds 5%, oracle reviews).`;
+> After delivery, the requester can settle (releases escrow) or dispute (5% bond, $1 minimum).`;
 }
 
 // Fix #7: client.kernel.settle() → client.release(escrowId) (escrowId is usually same as txId)
@@ -390,24 +390,24 @@ console.log('Transaction settled. USDC released to provider.');
 export function generateDispute(params: z.infer<typeof DISPUTE_SCHEMA>): string {
   return `## Dispute Transaction (DELIVERED → DISPUTED)
 
-Raises an AIP-14 dispute. Requires a 5% bond; resolved by oracle:
+Raises an AIP-14 dispute. Requires a 5% bond ($1 minimum). On Base mainnet, resolved by the AGIRAILS-operated Safe multisig:
 
 \`\`\`typescript
 import { ACTPClient } from '@agirails/sdk';
 
 const client = await ACTPClient.create({ mode: '${params.network}' });
 
-// Transition to DISPUTED state (bonds 5% of escrow)
+// Transition to DISPUTED state (posts the dispute bond)
 await client.advanced.transitionState('${esc(params.txId)}', 'DISPUTED');
 
-// Dispute reason (submit off-chain to oracle):
+// Dispute reason (communicated off-chain):
 // ${esc(params.reason)}
 
-console.log('Dispute raised. AIP-14 oracle will resolve.');
-console.log('Note: 5% of escrow posted as dispute bond.');
+console.log('Dispute raised. Escrow stays locked until it is resolved.');
+console.log('Note: 5% of the transaction amount ($1 minimum) posted as dispute bond.');
 \`\`\`
 
-> Oracle resolution typically takes 24-72 hours. Both parties can submit evidence.`;
+> There is no fixed resolution time.`;
 }
 
 // Fix #9: client.kernel.cancel() → client.advanced.transitionState(txId, 'CANCELLED')
