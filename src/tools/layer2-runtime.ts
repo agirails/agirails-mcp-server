@@ -479,7 +479,7 @@ if (!profile) {
 > On-chain verification ensures the agent's configuration hasn't been tampered with.`;
 }
 
-// Fix #12: client.registry.publishConfig() not exported — direct users to npx agirails publish CLI
+// Fix #12: client.registry.publishConfig() not exported — direct users to the actp publish CLI
 export function generatePublishConfig(params: z.infer<typeof PUBLISH_CONFIG_SCHEMA>): string {
   return `## Publish Agent Config (AIP-7)
 
@@ -491,7 +491,7 @@ The CLI uploads to IPFS, computes the config hash, and registers it via AgentReg
 npm install -g @agirails/sdk
 
 # Publish config from ${esc(params.configPath)}
-npx agirails publish --config ${shellQuote(params.configPath)} --network ${params.network}
+npx -p @agirails/sdk actp publish ${shellQuote(params.configPath)}
 \`\`\`
 
 The CLI will:

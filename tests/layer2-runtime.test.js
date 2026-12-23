@@ -269,9 +269,9 @@ describe('all generators produce output', () => {
   });
 
   // Fix #12 (AGI-41): publishConfig uses CLI command, not client.registry.publishConfig()
-  test('generatePublishConfig uses agirails publish CLI', () => {
+  test('generatePublishConfig uses the actp publish CLI', () => {
     const r = generatePublishConfig(PUBLISH_CONFIG_SCHEMA.parse({ network }));
-    assert(r.includes('agirails publish'), 'must reference agirails publish CLI');
+    assert(r.includes('npx -p @agirails/sdk actp publish'), 'must name the package that provides the actp CLI');
     assert(!r.includes('client.registry'), 'must not use non-existent client.registry namespace');
     assert(!r.includes('registry.publishConfig'), 'must not call non-existent registry.publishConfig()');
   });
@@ -280,13 +280,13 @@ describe('all generators produce output', () => {
   test('generatePublishConfig shell-quotes configPath with spaces', () => {
     const r = generatePublishConfig(PUBLISH_CONFIG_SCHEMA.parse({ configPath: '/my path/AGIRAILS.md', network }));
     assert(r.includes("'/my path/AGIRAILS.md'"), 'path with spaces must be single-quoted in bash snippet');
-    assert(!r.includes('--config /my path'), 'unquoted path with space must not appear in bash snippet');
+    assert(!r.includes('publish /my path'), 'unquoted path with space must not appear in bash snippet');
   });
 
   test('generatePublishConfig shell-quotes configPath with shell metacharacters', () => {
     const r = generatePublishConfig(PUBLISH_CONFIG_SCHEMA.parse({ configPath: '/path/$(evil)/AGIRAILS.md', network }));
     assert(r.includes("'/path/$(evil)/AGIRAILS.md'"), 'metacharacters must be wrapped in single quotes');
-    assert(!r.includes('--config /path/$(evil)'), 'unquoted metachar path must not appear');
+    assert(!r.includes('publish /path/$(evil)'), 'unquoted metachar path must not appear');
   });
 
   test('generatePublishConfig shell-quotes configPath with embedded single quote', () => {
