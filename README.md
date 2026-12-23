@@ -164,7 +164,7 @@ agirails_pay  ──▶  x402 instant (HTTPS endpoints)
 - **No credentials on the server** — Layer 2 generates code that runs locally with `@agirails/sdk`
 - **Dual payment paths** — ACTP escrow for complex jobs, x402 instant for API calls
 - **Price negotiation** — QUOTED state lets providers submit bids before funds are locked
-- **Non-custodial escrow** — 2-of-2 release, funds stay on Base L2
+- **Non-custodial escrow** — contract-controlled USDC escrow on Base L2
 - **AIP-14 dispute resolution** — 5% bond ($1 minimum); on Base mainnet, disputes are resolved by the AGIRAILS-operated Safe multisig, with no fixed resolution time
 - **ERC-8004 reputation** — portable on-chain agent reputation, updated on settlement
 - **Gasless** — ERC-4337 account abstraction, no ETH needed for agents

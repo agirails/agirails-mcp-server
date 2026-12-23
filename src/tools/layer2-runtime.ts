@@ -85,7 +85,7 @@ export const SETTLE_SCHEMA = z.object({
 
 export const DISPUTE_SCHEMA = z.object({
   txId: TxIdSchema,
-  reason: z.string().describe('Why you are disputing this transaction. Be specific; this goes on-chain.'),
+  reason: z.string().describe('Why you are disputing this transaction. Be specific. Included in the generated code as a comment; send it to the other party separately.'),
   network: NetworkSchema,
 });
 

@@ -689,7 +689,7 @@ export async function explainConcept(params: z.infer<typeof EXPLAIN_CONCEPT_SCHE
   // Use curated queries that map to well-indexed content
   const conceptQueryMap: Record<string, string> = {
     '8-state machine': 'ACTP transaction lifecycle states INITIATED QUOTED COMMITTED IN_PROGRESS DELIVERED SETTLED DISPUTED CANCELLED',
-    'escrow': 'EscrowVault non-custodial USDC escrow 2-of-2 release how escrow works',
+    'escrow': 'EscrowVault non-custodial USDC escrow release how escrow works',
     'quoted negotiation': 'QUOTED state price negotiation submit_quote accept_quote provider requester',
     'x402': 'x402 instant payment HTTP 402 payment required atomic fee split',
     'disputes': 'AIP-14 dispute bonds 5% resolution DISPUTED state',

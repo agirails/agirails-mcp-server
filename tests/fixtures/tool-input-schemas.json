@@ -356,7 +356,7 @@
       },
       "reason": {
         "type": "string",
-        "description": "Why you are disputing this transaction. Be specific; this goes on-chain."
+        "description": "Why you are disputing this transaction. Be specific. Included in the generated code as a comment; send it to the other party separately."
       },
       "network": {
         "type": "string",
