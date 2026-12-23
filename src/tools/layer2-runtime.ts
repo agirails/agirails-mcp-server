@@ -479,7 +479,6 @@ if (!profile) {
 > On-chain verification ensures the agent's configuration hasn't been tampered with.`;
 }
 
-// Fix #12: client.registry.publishConfig() not exported — direct users to the actp publish CLI
 export function generatePublishConfig(params: z.infer<typeof PUBLISH_CONFIG_SCHEMA>): string {
   return `## Publish Agent Config (AIP-7)
 
