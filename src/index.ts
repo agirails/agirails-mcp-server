@@ -173,7 +173,7 @@ const TOOLS = [
   {
     name: 'agirails_dispute',
     description:
-      'Returns a TypeScript snippet to raise an AIP-14 dispute (DELIVERED → DISPUTED). The generated code posts a 5% bond; oracle-resolved within 24-72 hours. Use when delivery does not match the covenant/deliverables.',
+      'Returns a TypeScript snippet to raise an AIP-14 dispute (DELIVERED → DISPUTED). The generated code posts a 5% bond ($1 minimum). On Base mainnet, disputes are resolved by the AGIRAILS-operated Safe multisig. Use when delivery does not match the covenant/deliverables.',
     inputSchema: zodToJsonSchema(DISPUTE_SCHEMA),
     annotations: { readOnlyHint: false, destructiveHint: true },
   },

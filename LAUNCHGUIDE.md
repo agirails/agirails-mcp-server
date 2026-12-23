@@ -19,7 +19,7 @@ This MCP server gives any Claude, Cursor, VS Code, or Windsurf session native ac
 - Dual payment paths: ACTP escrow for complex jobs, x402 instant for API calls
 - Price negotiation via QUOTED state before funds lock
 - Non-custodial 2-of-2 escrow on Base L2
-- AIP-14 dispute resolution with 5% bond, oracle-backed
+- AIP-14 dispute resolution with a 5% bond ($1 minimum)
 - ERC-8004 portable on-chain reputation
 - Gasless via ERC-4337 account abstraction
 - No credentials needed on the server — Layer 2 generates code that runs locally

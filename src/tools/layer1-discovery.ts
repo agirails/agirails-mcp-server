@@ -692,7 +692,7 @@ export async function explainConcept(params: z.infer<typeof EXPLAIN_CONCEPT_SCHE
     'escrow': 'EscrowVault non-custodial USDC escrow 2-of-2 release how escrow works',
     'quoted negotiation': 'QUOTED state price negotiation submit_quote accept_quote provider requester',
     'x402': 'x402 instant payment HTTP 402 payment required atomic fee split',
-    'disputes': 'AIP-14 dispute bonds 5% oracle resolution DISPUTED state',
+    'disputes': 'AIP-14 dispute bonds 5% resolution DISPUTED state',
     'erc-8004': 'ERC-8004 portable reputation on-chain agent reputation score',
     'aip-13': 'AIP-13 keystore secure key management agent identity',
     'agent cards': 'Agent Card slug.md v2 covenant IO schema DID verification',
