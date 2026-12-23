@@ -13,6 +13,7 @@
  *   Layer 3 — Protocol: fetch full AGIRAILS.md spec (1 tool)
  */
 
+import { createRequire } from 'node:module';
 import { z } from 'zod';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -266,10 +267,12 @@ function describedType(
 
 // ─── Server setup ──────────────────────────────────────────────────────────────
 
+const { version: packageVersion } = createRequire(import.meta.url)('../package.json') as { version: string };
+
 const server = new Server(
   {
     name: '@agirails/mcp-server',
-    version: '0.1.0',
+    version: packageVersion,
   },
   {
     capabilities: { tools: {} },

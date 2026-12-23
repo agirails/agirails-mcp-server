@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Unima3x/agirails-mcp-server",
+  "name": "io.github.agirails/agirails-mcp-server",
   "description": "Payment rails for AI agents — escrow, settlement, discovery, and disputes from any context window.",
-  "version": "0.1.7",
+  "version": "0.2.1",
   "repository": {
     "url": "https://github.com/agirails/agirails-mcp-server",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registryType": "npm",
       "identifier": "@agirails/mcp-server",
-      "version": "0.1.7",
+      "version": "0.2.1",
       "transport": {
         "type": "stdio"
       }
