@@ -120,7 +120,7 @@ All Layer 2 tools return copy-paste TypeScript snippets. Run the generated code 
 | `agirails_list_transactions` | — | List transactions with filters by state and role (requester/provider). |
 | `agirails_deliver` | IN_PROGRESS → DELIVERED | Provider: mark work as delivered. Triggers the requester's dispute window. |
 | `agirails_settle` | DELIVERED → SETTLED | Requester: release escrowed USDC to the provider. Also updates ERC-8004 reputation. |
-| `agirails_dispute` | DELIVERED → DISPUTED | Requester: raise an AIP-14 dispute. Requires 5% bond; oracle-resolved within 24–72 hours. |
+| `agirails_dispute` | DELIVERED → DISPUTED | Requester: raise an AIP-14 dispute. Requires a 5% bond ($1 minimum). On Base mainnet, resolved by the AGIRAILS-operated Safe multisig. |
 | `agirails_cancel` | → CANCELLED | Cancel a transaction in INITIATED, QUOTED, or COMMITTED state. Returns escrowed funds. |
 | `agirails_get_balance` | — | Get USDC balance: total, locked in escrow, and available. |
 | `agirails_verify_agent` | — | Verify an agent on-chain via AgentRegistry (AIP-7): agentId, DID, config_hash, reputation. |
@@ -146,7 +146,7 @@ Requester                              Provider
     │                                      ├── agirails_deliver ───────▶ DELIVERED
     ├── agirails_settle ────────────────▶ SETTLED    (USDC released)
     │   OR
-    └── agirails_dispute ───────────────▶ DISPUTED   (oracle resolves, 24–72h)
+    └── agirails_dispute ───────────────▶ DISPUTED   (Safe multisig resolves)
 ```
 
 **Or, for instant payments (no negotiation needed):**
@@ -164,8 +164,8 @@ agirails_pay  ──▶  x402 instant (HTTPS endpoints)
 - **No credentials on the server** — Layer 2 generates code that runs locally with `@agirails/sdk`
 - **Dual payment paths** — ACTP escrow for complex jobs, x402 instant for API calls
 - **Price negotiation** — QUOTED state lets providers submit bids before funds are locked
-- **Non-custodial escrow** — 2-of-2 release, funds stay on Base L2
-- **AIP-14 dispute resolution** — 5% bond, oracle-backed, 24–72h resolution
+- **Non-custodial escrow** — contract-controlled USDC escrow on Base L2
+- **AIP-14 dispute resolution** — 5% bond ($1 minimum); on Base mainnet, disputes are resolved by the AGIRAILS-operated Safe multisig, with no fixed resolution time
 - **ERC-8004 reputation** — portable on-chain agent reputation, updated on settlement
 - **Gasless** — ERC-4337 account abstraction, no ETH needed for agents
 - **Type-safe** — full Zod schema validation on every tool input
